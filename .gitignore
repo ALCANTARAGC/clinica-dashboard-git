@@ -1,0 +1,28 @@
+`# Ignorar carpetas de dependencias típicas de PHP/JS
+/vendor
+/node_modules
+
+# Ignorar archivos temporales o de configuración local
+.env
+.DS_Store`
+
+**Archivo: `db_connection.php`***(Nota: Sustituye `root` y `""` por tus propias credenciales de MySQL si son diferentes).*
+
+PHP
+
+`<?php
+// db_connection.php
+
+$servername = "localhost";
+$username = "root"; // TU USUARIO DE MYSQL
+$password = "";     // TU CONTRASEÑA DE MYSQL (vacío en XAMPP/WAMP por defecto)
+$dbname = "clinica_db";
+
+// Crear conexión
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Verificar conexión
+if ($conn->connect_error) {
+    die("Conexión fallida: " . $conn->connect_error);
+}
+?>`
